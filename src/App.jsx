@@ -51,8 +51,8 @@ function App() {
         type === "checkbox"
           ? checked
           : type === "number"
-          ? Number(value)
-          : value,
+            ? Number(value)
+            : value,
     }));
   };
 
@@ -107,7 +107,7 @@ function App() {
   const getProducts = async () => {
     try {
       const response = await axios.get(
-        `${API_BASE}/api/${API_PATH}/admin/products`
+        `${API_BASE}/api/${API_PATH}/admin/products`,
       );
       setProducts(response.data.products);
     } catch (error) {
@@ -146,7 +146,7 @@ function App() {
   const deleteProductData = async (id) => {
     try {
       const response = await axios.delete(
-        `${API_BASE}/api/${API_PATH}/admin/product/${id}`
+        `${API_BASE}/api/${API_PATH}/admin/product/${id}`,
       );
       console.log("產品刪除成功：", response.data);
       alert("產品刪除成功！");
@@ -179,7 +179,7 @@ function App() {
     const checkLogin = async () => {
       try {
         const response = await axios.post(`${API_BASE}/api/user/check`);
-        console.log("Token 驗證結果：", response.data);
+        //console.log("Token 驗證結果：", response.data);
         setIsAuth(true);
         getProducts();
       } catch (error) {
@@ -196,9 +196,9 @@ function App() {
       ...product,
       imagesUrl: product.imagesUrl ? [...product.imagesUrl] : [],
     }));
-    console.log(product);
+    //console.log(product);
     //設定modal類型
-    console.log(type);
+    //console.log(type);
     setModalType(type);
     productModalRef.current.show();
   };
@@ -339,8 +339,8 @@ function App() {
                   {modalType === "delete"
                     ? "刪除"
                     : modalType === "create"
-                    ? "新增產品"
-                    : "編輯產品"}
+                      ? "新增產品"
+                      : "編輯產品"}
                 </span>
               </h5>
               <button
